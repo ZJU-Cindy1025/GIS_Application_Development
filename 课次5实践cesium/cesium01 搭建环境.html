@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cesium 01</title>
+  <script src="scripts/Cesium/Cesium.js"></script>
+  <link rel="stylesheet" href="scripts/Cesium/Widgets/widgets.css">
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cesiumContainer" style="height: 100%"></div>
+  <script>
+    Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJlMDgxMjVlMC1mMGFjLTQyMmItOGQ0OS04NWRlMWFjNjkzNzEiLCJpZCI6MzY3MjQsImlhdCI6MTYwMzk2MTAyNX0.K7hSLCivc8B80iwGQJwm3L9qjBbwGhBq0YhS77YXN7I'
+      var viewer = new Cesium.Viewer('cesiumContainer');
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!-- 使用高德地图地理编码api，输入结构化的地理地址，获取对应的经纬度位置 -->
+<!-- 请求的参数分别为address和key，address为结构化的地理位置，如浙江省杭州市浙江大学紫金港校区 -->
+<!-- key为用户在高德官网申请的web服务api -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.2 Axios基本用法</title>
+  <!-- CDN引入axios -->
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+</head>
+
+<body>
+  请输入地址：<input type="text" id="input">
+  <button id="btn">地理编码</button>
+
+  <script>
+    var btn = document.getElementById('btn');
+
+    btn.onclick = function () {
+      var address = document.getElementById('input').value; // 获取用户输入
+
+      axios.get('https://restapi.amap.com/v3/geocode/geo', {
+        params: {
+          address: address,
+          key: '3fc6951060fe31456f2805d72c015de9'
+        }
+      })
+        .then(function (res) {
+          // 处理成功的结果
+          console.log(res);
+          alert('查询成功！' + address + '的经纬度为：' + res.data.geocodes[0].location)
+        }).catch(function (err) {
+          // 处理失败的结果
+          console.log(err);
+        })
+    }
+  </script>
+</body>
+
+</html>

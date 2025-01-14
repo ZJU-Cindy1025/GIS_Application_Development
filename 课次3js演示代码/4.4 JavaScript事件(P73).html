@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4.2 DOM操作HTML</title>
+</head>
+
+<body>
+  <div>
+    <p class="info" id="infoID">hello gis</p>
+    <input type="button" value="ok" id="okBtn">
+  </div>
+
+  <!-- 这里为了方便演示直接将js代码写在script标签中 -->
+  <script>
+    var btn1 = document.getElementById('okBtn');
+    btn1.onclick = function (event) {
+      console.log(event.type);
+      console.log(event.clientX);
+      console.log(event);
+    }
+  </script>
+</body>
+
+</html>

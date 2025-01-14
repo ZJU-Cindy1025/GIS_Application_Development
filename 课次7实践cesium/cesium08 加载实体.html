@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cesium 08</title>
+  <script src="scripts/Cesium/Cesium.js"></script>
+  <link rel="stylesheet" href="scripts/Cesium/Widgets/widgets.css">
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cesiumContainer" style="height: 100%"></div>
+  <script>
+    Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJlMDgxMjVlMC1mMGFjLTQyMmItOGQ0OS04NWRlMWFjNjkzNzEiLCJpZCI6MzY3MjQsImlhdCI6MTYwMzk2MTAyNX0.K7hSLCivc8B80iwGQJwm3L9qjBbwGhBq0YhS77YXN7I'
+    var viewer = new Cesium.Viewer('cesiumContainer');
+
+    /* var entity = viewer.entities.add({
+      name: "box",
+      position: Cesium.Cartesian3.fromDegrees(120.0, 30.0, 300000.0),
+      box: {
+        show: true,
+        dimensions: new Cesium.Cartesian3(400000.0, 300000.0, 500000.0), // Cartesian3类型，用于指定框的长度，宽度和高度
+        // 指定距实体位置的高度是相对于什么的高度。 default: HeightReference.NONE
+        // NONE 位置绝对；CLAMP_TO_GROUND    位置固定在地形上；RELATIVE_TO_GROUND 位置高度是指地形上方的高度。
+        heightReference: Cesium.HeightReference.NONE,
+        fill: true,
+        // MaterialProperty|Color  default:Color.WHITE
+        material: Cesium.Color.RED.withAlpha(0.5),
+        outline: true,
+        // type:Property|Color  default:Color.BLACK
+        outlineColor: Cesium.Color.BLACK,
+        outlineWidth: 1.0,
+
+        // type:ShadowMode  default:ShadowMode.DISABLED
+        // DISABLED 对象不投射或接收阴影；ENABLED  对象投射并接收阴影；CAST_ONLY 对象仅投射阴影；RECEIVE_ONLY 该对象仅接收阴影。
+        shadows: Cesium.ShadowMode.DISABLED,
+        // type:DistanceDisplayCondition
+        // distanceDisplayCondition: new Cesium.DistanceDisplayCondition(
+        //   1.0e3,
+        //   2.0e3
+        // ),
+      },
+    }); */
+
+    /* var entity = viewer.entities.add({
+      name: "cylinder",
+      position: Cesium.Cartesian3.fromDegrees(120.0, 30.0, 200000.0),
+      cylinder: {
+        show: true,
+        length: 400000.0, // 圆柱体长度
+        topRadius: 200000.0, // 圆柱体顶部半径
+        bottomRadius: 200000.0, // 圆柱体底部半径
+        heightReference: Cesium.HeightReference.NONE,
+        fill: true,
+        material: Cesium.Color.GREEN.withAlpha(0.5),
+        outline: true,
+        outlineColor: Cesium.Color.DARK_GREEN,
+        outlineWidth: 1.0,
+        numberOfVerticalLines: 16, // 沿轮廓的周长绘制的垂直线的数量
+        shadows: Cesium.ShadowMode.DISABLED,
+        slices: 128, // 圆柱周围的边缘数量
+      },
+    }); */
+
+    /* viewer.entities.add({
+      position: Cesium.Cartesian3.fromDegrees(120, 30),
+      point: {
+        show: true,
+        pixelSize: 30, // 像素大小
+        heightReference: Cesium.HeightReference.NONE,
+        color: Cesium.Color.YELLOW,
+        outlineColor: Cesium.Color.BLACK,
+        outlineWidth: 0,
+        scaleByDistance: new Cesium.NearFarScalar(1.0e3, 10.0, 2.0e3, 1.0),
+        translucencyByDistance: new Cesium.NearFarScalar(
+          1.0e3,
+          1.0,
+          1.5e6,
+          0.5
+        ),
+      },
+    }); */
+
+    var entity = viewer.entities.add({
+      name: "billboard",
+      show: true,
+      position: Cesium.Cartesian3.fromDegrees(120, 30),
+      billboard: {
+        show: true, // default
+        image: "zju.bmp", // default: undefined
+        scale: 1.0, // default: 1.0
+
+        // 根据广告牌与相机的距离获取或设置广告牌的近和远缩放属性  type:NearFarScalar
+        /*scaleByDistance: new Cesium.NearFarScalar(1.0e3, 2.0, 2.0e3, 1.0),
+        // 根据广告牌到相机的距离，获取或设置广告牌的近和远半透明属性  type:NearFarScalar
+        translucencyByDistance: new Cesium.NearFarScalar(
+          1.0e3,
+          1.0,
+          1.5e6,
+          0.5
+        ),*/
+      },
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5.2 window对象案例练习</title>
+</head>
+
+<body>
+  <script>
+    var num = prompt("请输入一个正整数：");
+    while (isNaN(num)) {
+      num = prompt("请输入一个正整数：");
+    }
+
+    flag = true;
+    if (num < 2) {
+      flag = false;
+    } else if (num % 1 !== 0) {
+      flag = false;
+    } else {
+      for (j = 2; j <= Math.sqrt(num); j++) {
+        if (num % j == 0) {
+          flag = false;
+          break;
+        }
+      }
+    }
+
+    if (flag) {
+      alert(num + "是质数");
+    } else {
+      alert(num + "不是质数");
+    }
+  </script>
+</body>
+
+</html>
