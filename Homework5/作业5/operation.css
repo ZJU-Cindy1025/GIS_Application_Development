@@ -1,0 +1,83 @@
+﻿
+#display {
+    width: 150px;
+    height: 30px;
+    font-family: 微软雅黑;
+    text-align: center;
+    font-size: 15px;
+    border-radius: 5px;
+    opacity: 0.85;
+    z-index: 5; /*z-index表示图层序号*/
+}
+
+#whole1 {
+    padding: 20px 20px 20px 20px;
+    width: 250px;
+    height: 150px;
+    background-color: #eee;
+    box-shadow: #aaa 5px 5px;
+    border-radius: 5px;
+    opacity: 0.85;
+    z-index: 5; /*z-index表示图层序号*/
+    position: absolute; /*使用绝对位置，让它浮在Cesium窗口的上面*/
+}
+
+#whole2 {
+    padding: 20px 20px 20px 20px;
+    width: 330px;
+    height: 190px;
+    background-color: #eee;
+    box-shadow: #aaa 5px 5px;
+    border-radius: 5px;
+    opacity: 0.85;
+    z-index: 5; /*z-index表示图层序号*/
+    position: absolute; /*使用绝对位置，让它浮在Cesium窗口的上面*/
+    left: 5px;
+    top: 480px;
+}
+
+.title {
+    font-family: 黑体;
+    font-weight: bold;
+    text-align: left;
+    font-size: 20px;
+}
+
+select {
+    width: 200px;
+    height: 25px;
+    font-family: 微软雅黑;
+}
+
+
+.button {
+    width: 80px;
+    height: 40px;
+    font-family: 微软雅黑;
+    font-size: 15px;
+    border-radius: 4px;
+}
+table {
+    border-collapse: collapse;
+}
+td{
+    width:110px;
+}
+
+#menu{
+    border: none;
+    background: #eee;
+    position: absolute;
+    height: 120px;
+    display: none;
+    width:150px;
+}
+
+#deleteall,#hideall,#showall {
+    width: 150px;
+    height: 40px;
+    font-family: 微软雅黑;
+    font-size: 15px;
+    padding-left:0;
+    margin-left:0;
+}

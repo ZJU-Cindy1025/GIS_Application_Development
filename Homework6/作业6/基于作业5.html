@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cesium 03</title>
+    <script src="scripts/Cesium/Cesium.js"></script>
+    <link rel="stylesheet" href="scripts/Cesium/Widgets/widgets.css">
+    <link rel="stylesheet" href="基于作业5.css">
+</head>
+
+<body>
+    <div id="cesiumContainer" style="height: 100%"></div>
+    <div id="addData">
+        <h3 class="title">添加数据</h3>
+        <p class="label">选择数据</p>
+        <select id="layerSelect">
+            <option value="中国地图">中国地图</option>
+            <option value="全球夜间灯光">全球夜间灯光</option>
+            <option value="Google地图">Google地图</option>
+            <option value="chla">chla</option>
+            <option value="wood tower">wood tower</option>
+            <option value="黄东海温盐深">黄东海温盐深</option>
+            <option value="OSMBuildings">OSMBuildings</option>
+        </select>
+        <button id="addDataBtn">添加数据</button>
+    </div>
+
+    <div id="layerManage">
+        <h3 class="title">图层管理</h3>
+        <ul id="layerList"></ul>
+    </div>
+
+    <div id="SignalLayerFace" style="display:none">
+        <center><h3 class="title">符号化</h3></center>
+        <p class="label">选择样式</p>
+        <select id="SignalSelect">
+            <option value="三角形">三角形</option>
+            <option value="五边形">五边形</option>
+            <option value="五角星">五角星</option>
+            <option value="圆环">圆环</option>
+            <option value="圆心">圆心</option>
+            <option value="圆形">圆形</option>
+            <option value="正方形">正方形</option>
+            <option value="倒三角">倒三角</option>
+        </select>
+        <p class="label">选择颜色&nbsp;&nbsp;<input id="colorinput" type="color" /></p>
+        <p class="label">选择尺寸&nbsp;&nbsp;<input id="pointpixel" type="text" /></p>
+        <button id="SignalButton" >符号化</button>
+    </div>
+
+    <div id="menu">
+        <div id="removeLayer">删除图层</div>
+        <div id="SignalLayer">符号化</div>
+    </div>
+
+    <script type="module" src="./基于作业5.js"></script>
+</body>
+
+</html>

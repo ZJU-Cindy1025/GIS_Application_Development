@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作业5</title>
+  <script src="../../scripts/Cesium/Cesium.js"></script>
+  <link rel="stylesheet" href="../../scripts/Cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="./作业5.css">
+</head>
+
+<body>
+  <div id="cesiumContainer" style="height: 100%"></div>
+  <div id="addData">
+    <h3 class="title">添加数据</h3>
+    <p class="label">数据类型</p>
+    <select id="layerSelect">
+      <option value="杭州影像">杭州影像</option>
+      <option value="全球夜间灯光">全球夜间灯光</option>
+      <option value="ArcGIS在线地图">ArcGIS在线地图</option>
+    </select>
+    <button id="addDataBtn">添加数据</button>
+  </div>
+
+  <div id="layerManage">
+    <h3 class="title">图层管理</h3>
+    <ul id="layerList"></ul>
+  </div>
+
+  <!-- 引入作业5.js，作业5.js使用了es6的模块化语法，需要给script标签加上 type="module" -->
+  <script type="module" src="./作业5.js"></script>
+</body>
+
+</html>

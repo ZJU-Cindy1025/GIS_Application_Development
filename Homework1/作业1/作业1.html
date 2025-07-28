@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>2.28作业1</title>
+    <style>
+        .whole{
+            padding:20px 20px 20px 20px;
+            width:500px;
+            height:450px;
+            background-color:#eee;
+            box-shadow:#aaa 5px 5px;
+            border-radius:5px;
+        }
+        .header{
+            font-family:黑体;
+            font-weight:bold;
+            font-size:25px;
+        }
+        .title {
+            font-family: 黑体;
+            font-weight: bold;
+            text-align: left;
+            font-size: 20px;
+        }
+        select{
+            width:500px;
+            height:25px;
+            font-family:微软雅黑;
+        }
+        span{
+            text-align:left;
+            font-family:微软雅黑;
+            font-size:16px;
+        }
+        #input1,#input2,#input3,#input4{
+            width:180px;
+            height:25px;
+            font-family:微软雅黑;
+            text-align:center;
+        }
+        .position{
+            margin:15px 0 0 0;
+        }
+        .check{
+            width:15px;
+            height:15px;
+        }
+        .button{
+            width:80px;
+            height:40px;
+            font-family:微软雅黑;
+            font-size:15px;
+            border-radius:4px;
+        }
+        p{
+            font-family:黑体;
+            color:red;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <div class="whole">
+            <h2 class="header">添加数据</h2>
+            <form>
+                <div>
+                    <h2 class="title">数据类型</h2>
+                    <select>
+                        <option>数据类型1</option>
+                        <option>数据类型2</option>
+                        <option>数据类型3</option>
+                        <option>数据类型4</option>
+                    </select>
+                </div>
+                <div>
+                    <h2 class="title">空间范围</h2>
+                    <span>左下经纬度：</span>
+                    <input type="text" id="input1" autofocus placeholder="请输入-180到180的经度值" />
+                    <input type="text" id="input2" autofocus placeholder="请输入-90到90的纬度值" />
+                </div>
+                <br />
+                <div>
+                    <span>右上经纬度：</span>
+                    <input type="text" id="input3" autofocus placeholder="请输入-180到180的经度值" />
+                    <input type="text" id="input4" autofocus placeholder="请输入-90到90的纬度值" />
+                </div>
+                <div class="position">
+                    <div align="left">
+                        <input class="check" type="checkbox" onclick="change()" /><span class="title">选择站位</span>
+                    </div>
+                    <div class="position">
+                        <select disabled="disabled" id="select">
+                            <option>站位1</option>
+                            <option>站位2</option>
+                            <option>站位3</option>
+                            <option>站位4</option>
+                        </select>
+                    </div>
+                    <div class="position">
+                        <input class="button" type="submit" value="添加数据" onclick="AllSubmit()" />
+                    </div>
+                </div>
+            </form>
+        </div>
+        <p id="success"></p>
+    </center>
+    <script>
+        function change() {
+            var select = document.getElementById("select");
+            if (select.disabled == true) { select.disabled = false; }
+            else { select.disabled = true;}
+        }
+        function AllSubmit() {
+            var T = true;
+            var s1 = document.getElementById("input1");
+            if (!(parseFloat(s1.value) < 180 && parseFloat(s1.value)>-180)) T = false;
+            var s2 = document.getElementById("input2");
+            if (!(parseFloat(s2.value) < 90 && parseFloat(s2.value) > -90)) T = false;
+            var s3 = document.getElementById("input3");
+            if (!(parseFloat(s3.value) < 180 && parseFloat(s3.value) > -180)) T = false;
+            var s4 = document.getElementById("input4");
+            if (!(parseFloat(s4.value) < 90 && parseFloat(s4.value) > -90)) T = false;
+            if (!T) {
+                alert("你输入的经纬度不正确！");
+            } else {
+                var p = document.getElementById("success");
+                p.innerHTML="提交成功!";
+            }
+        }
+    </script>
+</body>
+</html>

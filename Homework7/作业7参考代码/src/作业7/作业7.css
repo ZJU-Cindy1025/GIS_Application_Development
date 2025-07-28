@@ -1,0 +1,87 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+#mapBookmark {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 20px;
+  z-index: 1;
+  width: 200px;
+  border-radius: 6px;
+  background-color: #F3F5F7;
+}
+
+h2 {
+  margin: 10px 0;
+  text-align: center;
+  color: #333;
+}
+
+.label {
+  color: #333;
+  font-weight: 700;
+}
+
+#bookmarkName {
+  box-sizing: border-box;
+  width: 70%;
+  height: 24px;
+}
+
+#addBookmark {
+  float: right;
+  width: 25%;
+  height: 24px;
+}
+
+#bookmarkList {
+  max-height: 200px;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+}
+
+#bookmarkList>li {
+  height: 22px;
+  list-style: none;
+  padding: 3px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+#bookmarkList>li:hover {
+  background-color: rgba(16, 22, 26, 0.08);
+}
+
+#bookmarkList>li:active {
+  background-color: rgba(16, 22, 26, 0.18);
+}
+
+#menu {
+  display: none;
+  position: absolute;
+  width: 86px;
+  height: 25px;
+  padding: 6px 5px;
+  z-index: 2;
+  border-radius: 5px;
+  box-shadow: 0px 3px 10px 3px rgba(0, 0, 0, 0.24);
+  background-color: #f3f5f7;
+  font-size: 13px;
+}
+
+#menu>div {
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: default;
+}
+
+#menu>div:hover {
+  background-color: #dddddddd;
+}

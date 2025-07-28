@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width",initial-scale="1.0" />
+    <title>Cesium 01</title>
+    <script src="scripts/Cesium/Cesium.js"></script>
+    <link rel="stylesheet" href="scripts/Cesium/Widgets/widgets.css" />
+    <style>
+        html,body{
+            margin:0;
+            padding:0;
+            height:100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="cesiumContainer" style="height:100%"></div>
+    <script>
+        var viewer = new Cesium.Viewer('cesiumContainer');
+        var provider1 = new Cesium.WebMapServiceImageryProvider({
+            url: 'http://localhost:8080/geoserver/Zhong_Jingwen/wms',
+            layers: 'Zhong_Jingwen:hangzhou_img',
+            parameters: {
+                service: 'WMS',
+                format: 'image/png',
+                transparent:true,
+            }
+        });
+        viewer.imageryLayers.addImageryProvider(provider1);
+
+        // 如果需要叠加注记地图则添加以下代码
+        viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+            url: "http://webst02.is.autonavi.com/appmaptile?x={x}&y={y}&z={z}&lang=zh_cn&size=1&scale=1&style=8",
+            layer: "tdtAnnoLayer",
+            style: "default",
+            format: "image/jpeg",
+            tileMatrixSetID: "GoogleMapsCompatible"
+        }));
+    </script>
+</body>
+</html>

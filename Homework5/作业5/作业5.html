@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width" ,initial-scale="1.0" />
+    <title>Cesium 02</title>
+    <script src="scripts/Cesium/Cesium.js"></script>
+    <link rel="stylesheet" href="scripts/Cesium/Widgets/widgets.css" />
+    <style>
+        @import "operation.css";
+        @import "Body.css";
+    </style>
+</head>
+<body>
+    <div id="cesiumContainer" style="height:100%">
+        <center>
+            <div id="whole1" onmousedown="divBlock_event_mousedown_whole1(arguments[0]);">
+                <form>
+                    <h2 class="title">选择数据</h2>
+                    <select id="selection">
+                        <option>Lights</option>
+                        <option>Google Map</option>
+                        <option>OSM Buildings</option>
+                    </select>
+                    <br /><br />
+                    <center>
+                        <input type="button" value="添加数据" class="button" onclick="ChooseLayers()">
+                    </center>
+                </form>
+            </div>
+        </center>
+        <center>
+            <div id="whole2" onmousedown="divBlock_event_mousedown_whole2(arguments[0]);">
+                <h2 class="title">图层管理</h2>
+                <table border="1">
+                    <tr id="lights" style="display:none">
+                        <td>Lights</td>
+                        <td><center><button id="lightsdiscontrol1" onclick="lightsdistrange();">隐藏图层</button></center></td>
+                        <td><center><button id="lightsdiscontrol2" onclick="lightsdisclear();">删除图层</button></center></td>
+                    </tr>
+                    <tr id="googlemaps" style="display:none">
+                        <td>Google Maps</td>
+                        <td><center><button id="googlediscontrol1" onclick="googledistrange();">隐藏图层</button></center></td>
+                        <td><center><button id="googlediscontrol2" onclick="googledisclear();">删除图层</button></center></td>
+                    </tr>
+                    <tr id="3dbuildings" style="display:none">
+                        <td>3D Buildings</td>
+                        <td><center><button id="3ddiscontrol1" onclick="buildingdistrange()">隐藏图层</button></center></td>
+                        <td><center><button id="3ddiscontrol2" onclick="buildingdisclear()">删除图层</button></center></td>
+                    </tr>
+                </table>
+                <br />
+                <button id="display" onclick="display();">关闭数据输入面板</button>
+                <div id="menu">
+                    <button onclick="deleteall()" id="deleteall">删除全部图层</button>
+                    <br />
+                    <button onclick="hideall()" id="hideall">隐藏全部图层</button>
+                    <br />
+                    <button onclick="showall()" id="showall">显示全部图层</button>
+                </div>
+            </div>
+        </center>
+    </div>
+    <script src="CesiumInit.js"></script>
+    <script src="operation.js"></script>
+    <script src="LayerPreview.js"></script>
+    <script src="http://api.51ditu.com/js/ajax.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>作业1</title>
+  <link rel="stylesheet" type="text/css" href="作业1.css">
+</head>
+
+<body>
+  <div class="addDataPanel">
+    <h3 id="title">添加数据</h3>
+    <p class="label">数据类型</p>
+    <select>
+      <option value="type1">数据类型1</option>
+      <option value="type2">数据类型2</option>
+      <option value="type3">数据类型3</option>
+    </select>
+
+    <p class="label">空间范围</p>
+    <div>
+      <span class="subLabel">左下经纬度：</span>
+      <input type="number" name="lbPoint" min="-180" max="180" step="0.1" value="120.5" />
+      <input type="number" name="lbPoint" min="-90" max="90" step="0.1" value="29.3" />
+    </div>
+    <div>
+      <span class="subLabel">右上经纬度：</span>
+      <input type="number" name="rtPoint" min="-180" max="180" step="0.1" value="121.6" />
+      <input type="number" name="rtPoint" min="-90" max="90" step="0.1" value="30.4" />
+    </div>
+
+    <input type="checkbox" value="selectStation" style="margin: 16px 0;" checked />
+    <span class="label">选择站位</span>
+    <select>
+      <option value="station1">站位1</option>
+      <option value="station2">站位2</option>
+      <option value="station3">站位3</option>
+    </select>
+
+    <button id="okBtn">添加数据</button>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width" ,initial-scale="1.0" />
+    <title>Cesium 02</title>
+    <script src="../../scripts/Cesium/Cesium.js"></script>
+    <link rel="stylesheet" href="../../scripts/Cesium/Widgets/widgets.css" />
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+    </style>
+    <style>
+        @import "作业7.css";
+    </style>
+</head>
+<body>
+    <div id="cesiumContainer" style="height:100%">
+        <div id="labelface">
+            <h2 id="header2">地图书签</h2>
+            <h3 id="header3">创建书签</h3>
+            <center>
+                <input type="text" id="labelinput" />
+                <button id="addlabel">确定</button>
+            </center>
+            <h3 id="header3">书签列表</h3>
+            <ul id="labellist"></ul>
+        </div>
+    </div>
+    <div id="menu">
+        <div id="flyto">转到书签</div>
+        <div id="delete">删除书签</div>
+    </div>
+    <script src="CesiumInit.js"></script>
+    <script src="../api/drag.js"></script>
+    <script src="labelfunction.js"></script>
+    <script src="../api/MouseEvent.js"></script>
+</body>
+</html>

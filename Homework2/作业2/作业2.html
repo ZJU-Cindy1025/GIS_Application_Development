@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>3.7作业2</title>
+    <style>
+        body {
+            background-image:url(jxs.jpg);
+            background-size: cover;
+        }
+        #display {
+            width: 200px;
+            height: 50px;
+            font-family: 微软雅黑;
+            text-align: center;
+            font-size:20px;
+            border-radius:5px;
+            opacity:0.85;
+        }
+        .whole {
+            padding: 20px 20px 20px 20px;
+            width: 500px;
+            height: 450px;
+            background-color: #eee;
+            opacity:0.85;
+            box-shadow: #aaa 5px 5px;
+            border-radius: 5px;
+        }
+
+        .header {
+            font-family: 黑体;
+            font-weight: bold;
+            font-size: 25px;
+        }
+
+        .title {
+            font-family: 黑体;
+            font-weight: bold;
+            text-align: left;
+            font-size: 20px;
+        }
+
+        select {
+            width: 500px;
+            height: 25px;
+            font-family: 微软雅黑;
+        }
+
+        span {
+            text-align: left;
+            font-family: 微软雅黑;
+            font-size: 16px;
+        }
+
+        #input1, #input2, #input3, #input4 {
+            width: 180px;
+            height: 25px;
+            font-family: 微软雅黑;
+            text-align: center;
+        }
+
+        .position {
+            margin: 15px 0 0 0;
+        }
+
+        .check {
+            width: 15px;
+            height: 15px;
+        }
+
+        .button {
+            width: 80px;
+            height: 40px;
+            font-family: 微软雅黑;
+            font-size: 15px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <br />
+        <button onclick="display()" id="display">关闭数据输入面板</button>
+        <br /><br /><br />
+        <div class="whole" id="whole" onmousedown="divBlock_event_mousedown(arguments[0]);">
+            <h2 class="header">添加数据</h2>
+            <form onsubmit="AllSubmit()">
+                <div>
+                    <h2 class="title">数据类型</h2>
+                    <select id="selecttype">
+                        <option>数据类型1</option>
+                        <option>数据类型2</option>
+                        <option>数据类型3</option>
+                        <option>数据类型4</option>
+                    </select>
+                </div>
+                <div>
+                    <h2 class="title">空间范围</h2>
+                    <span>左下经纬度：</span>
+                    <input type="text" id="input1" autofocus placeholder="请输入-180到180的经度值" />
+                    <input type="text" id="input2" autofocus placeholder="请输入-90到90的纬度值" />
+                </div>
+                <br />
+                <div>
+                    <span>右上经纬度：</span>
+                    <input type="text" id="input3" autofocus placeholder="请输入-180到180的经度值" />
+                    <input type="text" id="input4" autofocus placeholder="请输入-90到90的纬度值" />
+                </div>
+                <div class="position">
+                    <div align="left">
+                        <input class="check" type="checkbox" onclick="change()" /><span class="title">选择站位</span>
+                    </div>
+                    <div class="position">
+                        <select disabled="disabled" id="selectstation">
+                            <option>站位1</option>
+                            <option>站位2</option>
+                            <option>站位3</option>
+                            <option>站位4</option>
+                        </select>
+                    </div>
+                    <div class="position">
+                        <input class="button" type="submit" value="添加数据" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </center>
+    <script>
+        function change() {
+            var select = document.getElementById("selectstation");
+            if (select.disabled == true) { select.disabled = false; }
+            else { select.disabled = true;}
+        }
+        function AllSubmit() {
+            var T = true;
+            var s1 = document.getElementById("input1");
+            if (!(parseFloat(s1.value) < 180 && parseFloat(s1.value)>-180)) T = false;
+            var s2 = document.getElementById("input2");
+            if (!(parseFloat(s2.value) < 90 && parseFloat(s2.value) > -90)) T = false;
+            var s3 = document.getElementById("input3");
+            if (!(parseFloat(s3.value) < 180 && parseFloat(s3.value) > -180)) T = false;
+            var s4 = document.getElementById("input4");
+            if (!(parseFloat(s4.value) < 90 && parseFloat(s4.value) > -90)) T = false;
+            if (!T) {
+                alert("你输入的经纬度不正确！");
+            } else {
+                alert("提交成功！");
+                var select = document.getElementById("selectstation");
+                var obj = window.event.srcElement;
+                var newfirm = window.open();
+                var direct = new Array();//设置方向
+                for (var i = 0; i <= 2; i+=2) {
+                    if (parseFloat(obj.elements[i+1].value) < 0) {
+                        direct[i] = "W";
+                    } else {
+                        direct[i] = "E";
+                    }
+                }
+                for (var i = 1; i <= 3; i+=2) {
+                    if (parseFloat(obj.elements[i+1].value) < 0) {
+                        direct[i] = "S";
+                    } else {
+                        direct[i] = "N";
+                    }
+                }
+                newfirm.document.write("数据类型：" + obj.elements[0].value + "<br>");
+                newfirm.document.write("左下经纬度：" + Math.abs(parseFloat(obj.elements[1].value)) + "°" + direct[0] + "   " + Math.abs(parseFloat(obj.elements[2].value)) + "°" + direct[1] +"<br>");
+                newfirm.document.write("右上经纬度：" + Math.abs(parseFloat(obj.elements[3].value)) + "°" + direct[2] + "   " + Math.abs(parseFloat(obj.elements[4].value)) + "°" + direct[3] +"<br>");
+                if (select.disabled == true) {
+                    newfirm.document.write("未选择站位");
+                } else {
+                    newfirm.document.write("站位：" + obj.elements[6].value + "<br>");
+                }
+            }
+        }
+        function display() {
+            var inputface = document.getElementById("whole");
+            var button = document.getElementById("display");
+            if (inputface.style.display == "none") {
+                inputface.style.display = "block";
+                button.innerHTML="关闭数据输入面板";
+            } else {
+                inputface.style.display = "none";
+                button.innerHTML="显示数据输入面板";
+            }
+        }
+
+        function divBlock_event_mousedown(e) {
+            var e, obj, temp;
+            obj = document.getElementById("whole");
+            e = window.event ? window.event : e;
+            obj.startX = e.clientX - obj.offsetLeft;
+            obj.startY = e.clientY - obj.offsetTop;
+            document.onmousemove = document_event_mousemove;
+            temp = document.attachEvent ? document.attachEvent("onmouseup", document_event_mouseup) : document.addEventListener("mouseup", document_event_mouseup, "");
+        }
+        function document_event_mousemove(e) {
+            var e, obj;
+            obj = document.getElementById("whole");
+            e = window.event ? window.event : e;
+            with (obj.style) {
+                position = "absolute";
+                left = e.clientX - obj.startX + "px";
+                top = e.clientY - obj.startY + "px";
+            }
+        }
+        function document_event_mouseup(e) {
+            var temp; document.onmousemove = "";
+            temp = document.detachEvent ? document.detachEvent("onmouseup", document_event_mouseup) : document.removeEventListener("mouseup", document_event_mouseup, "");
+        }
+    </script>
+</body>
+</html>
